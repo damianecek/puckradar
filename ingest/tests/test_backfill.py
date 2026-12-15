@@ -43,3 +43,12 @@ def test_backfill_main_rejects_end_before_start() -> None:
     with pytest.raises(SystemExit) as exc:
         main(["2026-12-14", "2026-12-01"])
     assert exc.value.code == 2
+
+
+def test_backfill_malformed_score_fails_the_day_not_the_run() -> None:
+    api = FakeApi({"unexpected": "shape"})  # valid JSON, no "games" key
+    result = run_backfill(
+        date(2026, 12, 13), date(2026, 12, 14), api.fetch, api.save, set(), sleep=no_sleep
+    )
+    assert result.failed_days == [date(2026, 12, 13), date(2026, 12, 14)]
+    assert not result.ok

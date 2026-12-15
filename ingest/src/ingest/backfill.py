@@ -45,8 +45,9 @@ def run_backfill(
     while day <= end:
         try:
             day_result = run_day(day, fetch, save, already_stored, sleep)
-        except httpx.HTTPError as exc:
-            print(f"{day}: failed: {exc}")
+        except (httpx.HTTPError, KeyError, TypeError) as exc:
+            # HTTP failure, or a score response without the expected shape: fail this day only
+            print(f"{day}: failed: {exc!r}")
             result.failed_days.append(day)
         else:
             print(f"{day}: {day_result.line()}")
