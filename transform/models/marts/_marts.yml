@@ -94,3 +94,57 @@ models:
           - accepted_values:
               arguments:
                 values: [5v5, 4v4, 3v3, PP, SH, other]
+
+  - name: skater_game_stats
+    description: >
+      One row per skater per game (boxscore). Faceoffs are counted from play-by-play because the
+      boxscore percentage is 0 both for "won none" and "took none".
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, player_id]
+    columns:
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('games')
+                field: game_id
+      - name: player_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('players')
+                field: player_id
+      - name: team_id
+        data_tests: [not_null]
+      - name: toi_seconds
+        data_tests: [not_null]
+
+  - name: goalie_game_stats
+    description: One row per goalie per game (boxscore).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, player_id]
+    columns:
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('games')
+                field: game_id
+      - name: player_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('players')
+                field: player_id
+      - name: team_id
+        data_tests: [not_null]
+      - name: toi_seconds
+        data_tests: [not_null]
