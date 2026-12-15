@@ -53,3 +53,44 @@ models:
           - accepted_values:
               arguments:
                 values: [REG, OT, SO]
+
+  - name: shots
+    description: >
+      One row per shot attempt (goal, on net, missed, blocked), shootouts excluded.
+      x_norm/y_norm: rotated so the shooting team always attacks toward +x.
+      For blocked shots, x/y is where the shot was blocked.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, event_id]
+    columns:
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('games')
+                field: game_id
+      - name: event_id
+        data_tests: [not_null]
+      - name: shooter_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('players')
+                field: player_id
+      - name: team_id
+        data_tests: [not_null]
+      - name: shot_result
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [goal, on_net, missed, blocked]
+      - name: strength
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [5v5, 4v4, 3v3, PP, SH, other]

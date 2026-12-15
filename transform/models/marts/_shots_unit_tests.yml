@@ -1,0 +1,27 @@
+version: 2
+
+unit_tests:
+  - name: shots_strength_and_normalization
+    description: Strength from the shooter's view, empty net, coordinate rotation, no shootouts.
+    model: shots
+    given:
+      - input: ref('stg_plays')
+        format: sql
+        rows: |
+          -- home team 9, away team 7
+          select 1::bigint as game_id, 9 as home_team_id, 7 as away_team_id, 1 as event_id, 'shot-on-goal' as type_desc_key, 1 as period, 'REG' as period_type, '01:00' as time_in_period, '1551' as situation_code, 'left' as home_team_defending_side, '{"eventOwnerTeamId": 9, "shootingPlayerId": 100, "goalieInNetId": 200, "xCoord": 60, "yCoord": 10, "shotType": "wrist"}'::jsonb as details
+          union all select 1, 9, 7, 2, 'shot-on-goal', 1, 'REG', '02:00', '1551', 'left', '{"eventOwnerTeamId": 7, "shootingPlayerId": 101, "goalieInNetId": 201, "xCoord": 60, "yCoord": 10, "shotType": "wrist"}'::jsonb
+          union all select 1, 9, 7, 3, 'goal', 2, 'REG', '03:00', '1451', 'right', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "goalieInNetId": 200, "xCoord": -70, "yCoord": 5, "shotType": "snap"}'::jsonb
+          union all select 1, 9, 7, 4, 'missed-shot', 2, 'REG', '04:00', '1451', 'right', '{"eventOwnerTeamId": 7, "shootingPlayerId": 101, "goalieInNetId": 201, "xCoord": -70, "yCoord": 5, "shotType": "slap"}'::jsonb
+          union all select 1, 9, 7, 5, 'goal', 3, 'REG', '19:30', '0651', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "xCoord": 80, "yCoord": 0, "shotType": "wrist"}'::jsonb
+          union all select 1, 9, 7, 6, 'goal', 1, 'REG', '05:00', '1010', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "goalieInNetId": 200, "xCoord": 85, "yCoord": 0, "shotType": "backhand"}'::jsonb
+          union all select 1, 9, 7, 7, 'goal', 5, 'SO', '00:00', '1551', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "goalieInNetId": 200, "xCoord": 85, "yCoord": 0, "shotType": "wrist"}'::jsonb
+          union all select 1, 9, 7, 8, 'faceoff', 1, 'REG', '00:00', '1551', 'left', '{"eventOwnerTeamId": 9}'::jsonb
+    expect:
+      rows:
+        - {event_id: 1, team_id: 9, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: 60, y_norm: 10}
+        - {event_id: 2, team_id: 7, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: -60, y_norm: -10}
+        - {event_id: 3, team_id: 9, shot_result: goal, strength: PP, empty_net: false, x_norm: 70, y_norm: -5}
+        - {event_id: 4, team_id: 7, shot_result: missed, strength: SH, empty_net: false, x_norm: -70, y_norm: 5}
+        - {event_id: 5, team_id: 9, shot_result: goal, strength: other, empty_net: true, x_norm: 80, y_norm: 0}
+        - {event_id: 6, team_id: 9, shot_result: goal, strength: other, empty_net: false, x_norm: 85, y_norm: 0}
