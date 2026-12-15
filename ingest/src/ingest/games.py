@@ -1,12 +1,18 @@
 """Store one NHL date's finished games (score, play-by-play, boxscore) as raw API responses."""
 
+import argparse
+import sys
 import time
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 
+from ingest import raw
+
+BASE_URL = "https://api-web.nhle.com"
 FINISHED_STATES = {"OFF", "FINAL"}
 PAUSE_SECONDS = 0.5
 
@@ -52,3 +58,36 @@ def run_day(
             print(f"failed {game_id}: {exc}")
             failed.append(game_id)
     return failed
+
+
+def default_day(now: datetime) -> date:
+    """Yesterday on the NHL's calendar (New York time). `now` must be timezone-aware."""
+    return now.astimezone(ZoneInfo("America/New_York")).date() - timedelta(days=1)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Store one NHL date's finished games.")
+    parser.add_argument(
+        "date",
+        nargs="?",
+        type=date.fromisoformat,
+        help="NHL date, YYYY-MM-DD (default: yesterday in New York)",
+    )
+    args = parser.parse_args(argv)
+    day: date = args.date or default_day(datetime.now(UTC))
+
+    with httpx.Client(base_url=BASE_URL, timeout=10, follow_redirects=True) as client:
+
+        def fetch(endpoint: str) -> httpx.Response:
+            response = client.get(endpoint)
+            response.raise_for_status()
+            return response
+
+        failed = run_day(day, fetch, raw.save)
+
+    print(f"{day}: done, {len(failed)} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

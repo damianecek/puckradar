@@ -1,10 +1,10 @@
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 import httpx
 import pytest
 
-from ingest.games import run_day, split_games
+from ingest.games import default_day, main, run_day, split_games
 
 
 def test_split_games_all_finished(score: dict[str, Any]) -> None:
@@ -106,3 +106,15 @@ def test_run_day_pauses_between_requests(score: dict[str, Any]) -> None:
     api = FakeApi(score)
     run_day(DAY, api.fetch, api.save, sleep=pauses.append)
     assert pauses == [0.5] * (2 * 5)
+
+
+def test_default_day_uses_new_york_calendar() -> None:
+    # 03:00 in Bratislava on Dec 15 is 21:00 Dec 14 in New York, so "yesterday" is Dec 13
+    assert default_day(datetime(2026, 12, 15, 2, 0, tzinfo=UTC)) == date(2026, 12, 13)
+    assert default_day(datetime(2026, 12, 15, 12, 0, tzinfo=UTC)) == date(2026, 12, 14)
+
+
+def test_main_rejects_bad_date() -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["2026-13-40"])
+    assert exc.value.code == 2
