@@ -16,12 +16,14 @@ unit_tests:
           union all select 1, 9, 7, 5, 'goal', 3, 'REG', '19:30', '0651', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "xCoord": 80, "yCoord": 0, "shotType": "wrist"}'::jsonb
           union all select 1, 9, 7, 6, 'goal', 1, 'REG', '05:00', '1010', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "goalieInNetId": 200, "xCoord": 85, "yCoord": 0, "shotType": "backhand"}'::jsonb
           union all select 1, 9, 7, 7, 'goal', 5, 'SO', '00:00', '1551', 'left', '{"eventOwnerTeamId": 9, "scoringPlayerId": 100, "goalieInNetId": 200, "xCoord": 85, "yCoord": 0, "shotType": "wrist"}'::jsonb
+          union all select 1, 9, 7, 9, 'shot-on-goal', 1, 'REG', '06:00', '1551', null, '{"eventOwnerTeamId": 9, "shootingPlayerId": 100, "goalieInNetId": 200, "xCoord": 50, "yCoord": 5, "shotType": "wrist"}'::jsonb
           union all select 1, 9, 7, 8, 'faceoff', 1, 'REG', '00:00', '1551', 'left', '{"eventOwnerTeamId": 9}'::jsonb
     expect:
       rows:
-        - {event_id: 1, team_id: 9, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: 60, y_norm: 10}
-        - {event_id: 2, team_id: 7, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: -60, y_norm: -10}
-        - {event_id: 3, team_id: 9, shot_result: goal, strength: PP, empty_net: false, x_norm: 70, y_norm: -5}
-        - {event_id: 4, team_id: 7, shot_result: missed, strength: SH, empty_net: false, x_norm: -70, y_norm: 5}
-        - {event_id: 5, team_id: 9, shot_result: goal, strength: other, empty_net: true, x_norm: 80, y_norm: 0}
-        - {event_id: 6, team_id: 9, shot_result: goal, strength: other, empty_net: false, x_norm: 85, y_norm: 0}
+        - {event_id: 1, team_id: 9, goalie_id: 200, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: 60, y_norm: 10}
+        - {event_id: 2, team_id: 7, goalie_id: 201, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: -60, y_norm: -10}
+        - {event_id: 3, team_id: 9, goalie_id: 200, shot_result: goal, strength: PP, empty_net: false, x_norm: 70, y_norm: -5}
+        - {event_id: 4, team_id: 7, goalie_id: 201, shot_result: missed, strength: SH, empty_net: false, x_norm: -70, y_norm: 5}
+        - {event_id: 5, team_id: 9, goalie_id: null, shot_result: goal, strength: other, empty_net: true, x_norm: 80, y_norm: 0}
+        - {event_id: 6, team_id: 9, goalie_id: 200, shot_result: goal, strength: other, empty_net: false, x_norm: 85, y_norm: 0}
+        - {event_id: 9, team_id: 9, goalie_id: 200, shot_result: on_net, strength: 5v5, empty_net: false, x_norm: null, y_norm: null}

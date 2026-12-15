@@ -1,4 +1,5 @@
--- One row per goalie per game, from the boxscore.
+-- One row per goalie who played in a game, from the boxscore (dressed backups with 00:00 TOI are
+-- left out, so counting rows gives games played).
 with sides as materialized (
     select
         b.game_id,
@@ -24,3 +25,4 @@ select
     g ->> 'decision' as decision
 from sides as s
 cross join lateral jsonb_array_elements(s.goalies) as g
+where g ->> 'toi' <> '00:00'
