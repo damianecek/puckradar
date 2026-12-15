@@ -50,6 +50,7 @@ models:
                 values: [regular, playoff]
       - name: outcome
         data_tests:
+          - not_null
           - accepted_values:
               arguments:
                 values: [REG, OT, SO]
@@ -88,6 +89,9 @@ models:
           - accepted_values:
               arguments:
                 values: [goal, on_net, missed, blocked]
+      - name: x_norm
+        description: Null (and failing this test) if the defending side is unknown, never guessed.
+        data_tests: [not_null]
       - name: strength
         data_tests:
           - not_null
@@ -124,8 +128,13 @@ models:
         data_tests: [not_null]
 
   - name: goalie_game_stats
-    description: One row per goalie per game (boxscore).
+    description: >
+      One row per goalie who played in a game (boxscore). Dressed backups with 00:00 TOI are left
+      out so counting rows gives games played.
     data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "toi_seconds > 0"
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [game_id, player_id]

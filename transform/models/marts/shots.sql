@@ -24,7 +24,9 @@ oriented as (
         case when is_home then home_goalie else away_goalie end as own_goalie,
         case when is_home then away_goalie else home_goalie end as opp_goalie,
         -- the shooting team attacks toward +x when (home, home defends left) or (away, home defends right)
+        -- unknown side: null (never guess; the not_null test on x_norm then fails loudly)
         case
+            when home_team_defending_side is null then null
             when (is_home and home_team_defending_side = 'left')
               or (not is_home and home_team_defending_side = 'right') then 1
             else -1
