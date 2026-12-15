@@ -14,6 +14,7 @@ from ingest import raw
 
 BASE_URL = "https://api-web.nhle.com"
 FINISHED_STATES = {"OFF", "FINAL"}
+PRESEASON = 1  # gameType: 1 preseason, 2 regular season, 3 playoffs
 PAUSE_SECONDS = 0.5
 
 Fetch = Callable[[str], httpx.Response]  # endpoint path -> response; raises httpx.HTTPError
@@ -21,11 +22,16 @@ Save = Callable[[str, httpx.Response], int]  # (endpoint, response) -> stored ro
 
 
 def split_games(score: dict[str, Any]) -> tuple[list[int], list[tuple[int, str]]]:
-    """Return (finished game ids, [(id, gameState) of games not finished]) in payload order."""
+    """Return (ids to store, [(id, reason) skipped]) in payload order.
+
+    Preseason games are skipped with reason "preseason"; unfinished ones with their gameState.
+    """
     finished: list[int] = []
     skipped: list[tuple[int, str]] = []
     for game in score["games"]:
-        if game["gameState"] in FINISHED_STATES:
+        if game["gameType"] == PRESEASON:
+            skipped.append((game["id"], "preseason"))
+        elif game["gameState"] in FINISHED_STATES:
             finished.append(game["id"])
         else:
             skipped.append((game["id"], game["gameState"]))
