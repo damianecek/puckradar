@@ -21,15 +21,6 @@ Stores every regular-season and playoff game in the range (preseason is skipped)
 day. Games already fully stored are not fetched again, so after a crash or a failed game just run
 the same command again. Exits 1 if any day or game failed.
 
-## Players
-
-```bash
-uv run python -m ingest.players
-```
-
-Fetches the landing page (bio, birth country) of every player in a stored boxscore that isn't
-stored yet. Run it again after new games are ingested.
-
 Check that a season's regular season is complete (2025 = 2025-26; empty result = complete):
 
 ```sql
@@ -40,3 +31,12 @@ WHERE NOT EXISTS (
     WHERE endpoint = '/v1/gamecenter/' || (2025020000 + n) || '/boxscore'
 );
 ```
+
+## Players
+
+```bash
+uv run python -m ingest.players
+```
+
+Fetches the landing page (bio, birth country) of every player in a stored boxscore that isn't
+stored yet. Run it again after new games are ingested.
