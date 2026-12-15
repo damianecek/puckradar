@@ -4,7 +4,7 @@ from typing import Any
 import httpx
 import pytest
 
-from ingest.games import default_day, main, run_day, split_games
+from ingest.games import BASE_URL, default_day, main, make_fetch, run_day, split_games
 
 
 def test_split_games_all_finished(score: dict[str, Any]) -> None:
@@ -118,3 +118,12 @@ def test_main_rejects_bad_date() -> None:
     with pytest.raises(SystemExit) as exc:
         main(["2026-13-40"])
     assert exc.value.code == 2
+
+
+def test_fetch_turns_non_json_into_http_error() -> None:
+    def html_page(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text="<html>maintenance</html>")
+
+    client = httpx.Client(base_url=BASE_URL, transport=httpx.MockTransport(html_page))
+    with client, pytest.raises(httpx.HTTPError):
+        make_fetch(client)("/v1/gamecenter/2026020531/boxscore")

@@ -60,6 +60,22 @@ def run_day(
     return failed
 
 
+def make_fetch(client: httpx.Client) -> Fetch:
+    """Fetch that raises httpx.HTTPError for bad statuses and for bodies that aren't JSON
+    (e.g. a 200 maintenance page), so run_day treats both as one failed game."""
+
+    def fetch(endpoint: str) -> httpx.Response:
+        response = client.get(endpoint)
+        response.raise_for_status()
+        try:
+            response.json()
+        except ValueError as exc:
+            raise httpx.DecodingError(f"not JSON: {exc}", request=response.request) from exc
+        return response
+
+    return fetch
+
+
 def default_day(now: datetime) -> date:
     """Yesterday on the NHL's calendar (New York time). `now` must be timezone-aware."""
     return now.astimezone(ZoneInfo("America/New_York")).date() - timedelta(days=1)
@@ -77,13 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     day: date = args.date or default_day(datetime.now(UTC))
 
     with httpx.Client(base_url=BASE_URL, timeout=10, follow_redirects=True) as client:
-
-        def fetch(endpoint: str) -> httpx.Response:
-            response = client.get(endpoint)
-            response.raise_for_status()
-            return response
-
-        failed = run_day(day, fetch, raw.save)
+        failed = run_day(day, make_fetch(client), raw.save)
 
     print(f"{day}: done, {len(failed)} failed")
     return 1 if failed else 0
