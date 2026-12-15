@@ -1,6 +1,6 @@
 import httpx
 
-from ingest.raw import save
+from ingest import raw
 
 BASE_URL = "https://api-web.nhle.com"
 ENDPOINT = "/v1/standings/now"
@@ -14,5 +14,6 @@ def fetch(endpoint: str) -> httpx.Response:
 
 if __name__ == "__main__":
     resp = fetch(ENDPOINT)
-    new_id = save(ENDPOINT, resp)
-    print(f"Uložené: id={new_id}, {len(resp.content)} B")
+    with raw.connect() as conn:
+        raw.save_rows(conn, [(ENDPOINT, resp)])
+    print(f"Uložené: {len(resp.content)} B")

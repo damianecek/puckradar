@@ -10,3 +10,24 @@ uv run python -m ingest.games 2026-12-14   # one NHL date; omit it for yesterday
 Stores the day's score response plus play-by-play and boxscore of each finished game. Re-running a
 day is safe: it appends new rows, and the newest row per endpoint wins downstream. Exits 1 if any
 game failed.
+
+## Backfill
+
+```bash
+uv run python -m ingest.backfill 2025-10-07 2026-06-30   # inclusive NHL dates
+```
+
+Stores every regular-season and playoff game in the range (preseason is skipped), one line per
+day. Games already fully stored are not fetched again, so after a crash or a failed game just run
+the same command again. Exits 1 if any day or game failed.
+
+Check that a season's regular season is complete (2025 = 2025-26; empty result = complete):
+
+```sql
+SELECT 2025020000 + n AS missing_game_id
+FROM generate_series(1, 1312) AS n
+WHERE NOT EXISTS (
+    SELECT 1 FROM raw.api_responses
+    WHERE endpoint = '/v1/gamecenter/' || (2025020000 + n) || '/boxscore'
+);
+```
