@@ -8,3 +8,7 @@ __pycache__/
 .ruff_cache/
 
 .env
+transform/target/
+transform/dbt_packages/
+transform/logs/
+transform/.user.yml
