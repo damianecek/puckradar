@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: teams
+    description: One row per team; abbrev and name from its most recent game.
+    columns:
+      - name: team_id
+        data_tests: [unique, not_null]
+
+  - name: players
+    description: >
+      One row per player seen in any boxscore. Bio columns come from the player's landing page
+      and are null until ingest.players has fetched it.
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+
+  - name: games
+    description: One row per stored game (regular season and playoffs).
+    columns:
+      - name: game_id
+        data_tests: [unique, not_null]
+      - name: season
+        data_tests: [not_null]
+      - name: game_date
+        data_tests: [not_null]
+      - name: home_team_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('teams')
+                field: team_id
+      - name: away_team_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('teams')
+                field: team_id
+      - name: home_score
+        data_tests: [not_null]
+      - name: away_score
+        data_tests: [not_null]
+      - name: game_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [regular, playoff]
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [REG, OT, SO]

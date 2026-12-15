@@ -11,3 +11,6 @@ with ranked as (
 select game_id, payload
 from ranked
 where rn = 1
+    -- NHL games only (2 regular, 3 playoff). Raw also holds e.g. the 2026 Olympics (9); those
+    -- stay in raw for later international work and are kept out of NHL stats.
+    and (payload ->> 'gameType')::int in (2, 3)
