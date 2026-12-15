@@ -31,3 +31,12 @@ WHERE NOT EXISTS (
     WHERE endpoint = '/v1/gamecenter/' || (2025020000 + n) || '/boxscore'
 );
 ```
+
+## Players
+
+```bash
+uv run python -m ingest.players
+```
+
+Fetches the landing page (bio, birth country) of every player in a stored boxscore that isn't
+stored yet. Run it again after new games are ingested.

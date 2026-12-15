@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: api_responses
+        description: Append-only NHL API responses written by the ingest jobs.

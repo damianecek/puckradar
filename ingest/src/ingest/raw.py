@@ -49,3 +49,29 @@ def stored_game_ids(conn: psycopg.Connection[Any]) -> set[int]:
         """
     ).fetchall()
     return {int(row[0]) for row in rows}
+
+
+def player_ids_to_fetch(conn: psycopg.Connection[Any]) -> list[int]:
+    """Players seen in any stored boxscore whose landing page is not stored yet."""
+    rows = conn.execute(
+        r"""
+        WITH seen AS (
+            SELECT DISTINCT (p->>'playerId')::bigint AS player_id
+            FROM raw.api_responses r,
+                 jsonb_each(r.payload->'playerByGameStats') AS side(team, groups),
+                 jsonb_each(side.groups) AS g(grp, players),
+                 jsonb_array_elements(g.players) AS p
+            WHERE r.endpoint LIKE '/v1/gamecenter/%/boxscore'
+        ),
+        stored AS (
+            SELECT substring(endpoint FROM '^/v1/player/(\d+)/landing$')::bigint AS player_id
+            FROM raw.api_responses
+            WHERE endpoint LIKE '/v1/player/%/landing'
+        )
+        SELECT player_id FROM seen
+        EXCEPT
+        SELECT player_id FROM stored
+        ORDER BY 1
+        """
+    ).fetchall()
+    return [int(row[0]) for row in rows]
