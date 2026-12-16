@@ -53,6 +53,7 @@ def _night_row(
         team=team,
         opponent=log.game.opponent,
         game_id=log.game.game_id,
+        is_home=log.game.is_home,
         team_score=log.game.team_score,
         opponent_score=log.game.opponent_score,
         outcome=log.game.outcome,

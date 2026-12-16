@@ -36,6 +36,7 @@ def test_country_last_night_and_season_tables(client: TestClient, seed: Seed) ->
     assert row["player"]["name"] == "Juraj Slafkovsky"
     assert (row["team"]["abbrev"], row["opponent"]["abbrev"]) == ("TOR", "BOS")
     assert (row["team_score"], row["opponent_score"]) == (4, 3)
+    assert row["is_home"] is True
     assert row["skater"]["points"] == 2
     assert row["goalie"] is None
     assert [s["player"]["player_id"] for s in body["skaters"]] == [21, 22]

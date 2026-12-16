@@ -206,6 +206,8 @@ export interface components {
             /** Game Id */
             game_id: number;
             goalie: components["schemas"]["GoalieLine"] | null;
+            /** Is Home */
+            is_home: boolean;
             opponent: components["schemas"]["TeamRef"];
             /** Opponent Score */
             opponent_score: number;

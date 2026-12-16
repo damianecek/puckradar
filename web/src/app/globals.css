@@ -86,3 +86,9 @@ table.goals td:first-child { width: 7em; }
 .bio { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
 .bio dt { color: var(--muted); }
 .bio dd { margin: 0; }
+
+.intro { color: var(--muted); max-width: 60ch; }
+.last-night { padding-left: 18px; }
+.last-night li { margin: 4px 0; }
+.muted { color: var(--muted); }
+section .table-wrap + .table-wrap { margin-top: 12px; }
