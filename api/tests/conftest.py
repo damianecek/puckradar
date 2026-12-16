@@ -88,3 +88,43 @@ def client(db: psycopg.Connection[DictRow]) -> Iterator[TestClient]:
     app.dependency_overrides[today_ny] = lambda: TODAY
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+BOS, TOR = 6, 10
+TEAMS = [
+    {"team_id": BOS, "abbrev": "BOS", "name": "Boston Bruins"},
+    {"team_id": TOR, "abbrev": "TOR", "name": "Toronto Maple Leafs"},
+]
+
+
+def game(game_id: int, day: str, **overrides: Any) -> dict[str, Any]:
+    """A finished regular-season BOS @ TOR game (4-3 TOR in regulation) for marts.games."""
+    row: dict[str, Any] = {
+        "game_id": game_id,
+        "season": 20262027,
+        "game_type": "regular",
+        "game_date": day,
+        "home_team_id": TOR,
+        "away_team_id": BOS,
+        "home_score": 4,
+        "away_score": 3,
+        "outcome": "REG",
+        "venue": "Scotiabank Arena",
+    }
+    return row | overrides
+
+
+def scheduled(game_id: int, day: str, **overrides: Any) -> dict[str, Any]:
+    """A BOS @ TOR marts.schedule row starting at 00:00 UTC the next day (19:00 New York)."""
+    row: dict[str, Any] = {
+        "game_id": game_id,
+        "season": 20262027,
+        "game_type": "regular",
+        "game_date": day,
+        "start_time_utc": f"{day}T23:00:00Z",
+        "home_team_id": TOR,
+        "away_team_id": BOS,
+        "venue": "Scotiabank Arena",
+        "game_state": "FUT",
+    }
+    return row | overrides

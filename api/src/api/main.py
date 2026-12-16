@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from api import db
-from api.routes import teams
+from api.routes import games, teams
 
 
 @asynccontextmanager
@@ -18,3 +18,4 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="PuckRadar API", lifespan=lifespan)
 app.include_router(teams.router)
+app.include_router(games.router)
