@@ -19,13 +19,17 @@ The plan lives in `roadmapa.md` at the repo root (gitignored, local only).
 - `transform/`: dbt project (own uv project). Staging views dedupe raw (newest row per endpoint, NHL
   game types 2/3 only); marts tables in schema `marts`. Run `uv run dbt build --profiles-dir .`
   from `transform/` with `.env` loaded. CI only runs `dbt parse`.
+- `api/`: FastAPI service (own uv project), read-only over `marts`. Run
+  `uv run uvicorn api.main:app --reload` from `api/` with `.env` loaded. Tests need Postgres:
+  they use the database `POSTGRES_TEST_DB` (default `puckradar_test`, created if missing) and
+  recreate its `marts` schema from `api/tests/schema.sql`, which must mirror the real marts.
 - `docker-compose.yml`: a local Postgres. The SQL scripts in `db/init/` only run when the volume is
   empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
 - Credentials come from `.env` (copy it from `.env.example`).
 
 ## Commands
 
-Run from `ingest/`:
+Run from `ingest/` (same in `api/`, with `.env` loaded for its tests):
 
 ```bash
 uv sync

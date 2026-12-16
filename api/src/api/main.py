@@ -1,0 +1,20 @@
+"""PuckRadar API: read-only JSON over the marts schema."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from api import db
+from api.routes import teams
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    db.open_pool()
+    yield
+    db.close_pool()
+
+
+app = FastAPI(title="PuckRadar API", lifespan=lifespan)
+app.include_router(teams.router)

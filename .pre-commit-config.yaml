@@ -28,3 +28,21 @@ repos:
         language: system
         files: ^ingest/
         pass_filenames: false
+      - id: api-ruff-check
+        name: ruff check (api)
+        entry: uv run --directory api ruff check --fix .
+        language: system
+        files: ^api/
+        pass_filenames: false
+      - id: api-ruff-format
+        name: ruff format (api)
+        entry: uv run --directory api ruff format .
+        language: system
+        files: ^api/
+        pass_filenames: false
+      - id: api-mypy
+        name: mypy (api)
+        entry: uv run --directory api mypy
+        language: system
+        files: ^api/
+        pass_filenames: false
