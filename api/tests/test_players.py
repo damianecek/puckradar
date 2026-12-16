@@ -103,3 +103,28 @@ def test_player_shots_filtered_by_season(client: TestClient, seed: Seed) -> None
     shots = client.get(f"/players/{PASTA}/shots").json()
 
     assert [s["game_id"] for s in shots] == [1]
+
+
+def test_player_without_games_this_season_falls_back_to_latest_season(
+    client: TestClient, seed: Seed
+) -> None:
+    seed_skater(seed)
+    seed("players", [player(77, "Retired", "Vet")])
+    seed("skater_game_stats", [skater_line(4, 77, BOS, goals=1, points=1)])
+
+    body = client.get("/players/77").json()
+
+    assert body["season"] == 20252026
+    assert body["skater_totals"][0]["goals"] == 1
+    assert [r["game"]["game_id"] for r in body["skater_log"]] == [4]
+
+
+def test_explicit_season_is_not_replaced(client: TestClient, seed: Seed) -> None:
+    seed_skater(seed)
+    seed("players", [player(77, "Retired", "Vet")])
+    seed("skater_game_stats", [skater_line(4, 77, BOS)])
+
+    body = client.get("/players/77", params={"season": 20262027}).json()
+
+    assert body["season"] == 20262027
+    assert body["skater_totals"] == []
