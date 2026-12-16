@@ -173,3 +173,55 @@ class PlayerDetail(BaseModel):
     goalie_totals: list[GoalieTotals]
     skater_log: list[SkaterLogRow]
     goalie_log: list[GoalieLogRow]
+
+
+class CountryNightRow(BaseModel):
+    player: PlayerRef
+    team: TeamRef
+    opponent: TeamRef
+    game_id: int
+    team_score: int
+    opponent_score: int
+    outcome: Literal["REG", "OT", "SO"] | None
+    skater: SkaterLine | None
+    goalie: GoalieLine | None
+
+
+class SkaterSeasonRow(BaseModel):
+    player: PlayerRef
+    team: TeamRef
+    totals: SkaterTotals
+
+
+class GoalieSeasonRow(BaseModel):
+    player: PlayerRef
+    team: TeamRef
+    totals: GoalieTotals
+
+
+class CountryDetail(BaseModel):
+    code: str
+    season: int | None
+    last_game_date: dt.date | None
+    last_night: list[CountryNightRow]
+    skaters: list[SkaterSeasonRow]
+    goalies: list[GoalieSeasonRow]
+    playoff_skaters: list[SkaterSeasonRow]
+    playoff_goalies: list[GoalieSeasonRow]
+
+
+class SitemapGame(BaseModel):
+    game_id: int
+    game_date: dt.date
+    home_abbrev: str
+    away_abbrev: str
+
+
+class SitemapPlayer(BaseModel):
+    player_id: int
+    name: str
+
+
+class SitemapEntries(BaseModel):
+    games: list[SitemapGame]
+    players: list[SitemapPlayer]

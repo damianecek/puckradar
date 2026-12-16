@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from api import db
-from api.routes import games, players, teams
+from api.routes import countries, games, players, sitemap, teams
 
 
 @asynccontextmanager
@@ -20,3 +20,5 @@ app = FastAPI(title="PuckRadar API", lifespan=lifespan)
 app.include_router(teams.router)
 app.include_router(games.router)
 app.include_router(players.router)
+app.include_router(countries.router)
+app.include_router(sitemap.router)
