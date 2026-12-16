@@ -30,8 +30,10 @@ The plan lives in `roadmapa.md` at the repo root (gitignored, local only).
   (`npm run gen:api`). This Next version differs from older ones: read
   `web/node_modules/next/dist/docs/` before using an API. Node 24 is in `~/.local/node/bin`.
   Checks from `web/`: `npm run lint && npm run typecheck && npm test && npm run build`.
-- `docker-compose.yml`: a local Postgres. The SQL scripts in `db/init/` only run when the volume is
-  empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
+- `docker-compose.yml`: Postgres (`db`), `api` (localhost:8000) and `web` (localhost:3000), all
+  built from their folders' Dockerfiles; `ingest` is under the `jobs` profile, run on demand with
+  `docker compose run --rm ingest` (the daily run). The SQL scripts in `db/init/` only run when
+  the Postgres volume is empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
 - Credentials come from `.env` (copy it from `.env.example`).
 
 ## Commands

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import GameList from "@/components/GameList";
 import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
-import { longDate } from "@/lib/format";
+import { datePageStatus } from "@/lib/datePage";
+import { longDate, todayNy } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { dateUrl, type Lang, parseDate } from "@/lib/urls";
 
@@ -20,13 +21,20 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/games/[dat
   const lang = l as Lang;
   const date = parseDate(raw);
   if (!date) notFound();
+  const data = await apiGet("/games", { query: { date }, revalidate });
+  if (!data) notFound();
+  const status = datePageStatus(data, date, todayNy());
+  if (status === "notfound") notFound();
   const t = dict(lang);
   const day = longDate(date, lang);
-  return pageMetadata(lang, {
-    title: t.titles.date(day),
-    description: t.titles.dateDescription(day),
-    path: { sk: dateUrl("sk", date), en: dateUrl("en", date) },
-  });
+  return {
+    ...pageMetadata(lang, {
+      title: t.titles.date(day),
+      description: t.titles.dateDescription(day),
+      path: { sk: dateUrl("sk", date), en: dateUrl("en", date) },
+    }),
+    ...(status === "noindex" ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function GamesOnDate({ params }: PageProps<"/[lang]/games/[date]">) {
@@ -35,7 +43,7 @@ export default async function GamesOnDate({ params }: PageProps<"/[lang]/games/[
   const date = parseDate(raw);
   if (!date) notFound();
   const data = await apiGet("/games", { query: { date }, revalidate });
-  if (!data) notFound();
+  if (!data || datePageStatus(data, date, todayNy()) === "notfound") notFound();
   const t = dict(lang);
 
   return (

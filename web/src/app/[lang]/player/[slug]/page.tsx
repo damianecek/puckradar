@@ -51,7 +51,7 @@ export default async function PlayerPage({ params }: PageProps<"/[lang]/player/[
   const p = detail.player;
   const isGoalie = p.position === "G";
   const [shots, teamList] = await Promise.all([
-    isGoalie ? Promise.resolve([]) : apiGet("/players/{player_id}/shots", { path: { player_id: p.player_id }, revalidate }),
+    isGoalie ? Promise.resolve([]) : apiGet("/players/{player_id}/shots", { path: { player_id: p.player_id }, query: { season: detail.season }, revalidate }),
     apiGet("/teams", { revalidate }),
   ]);
   const teams = Object.fromEntries((teamList ?? []).map((x) => [x.team_id, x.abbrev]));
