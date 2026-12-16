@@ -79,3 +79,10 @@ th { color: var(--muted); font-weight: 600; }
 td small { color: var(--muted); }
 td.left, th.left { text-align: left; }
 table.goals td:first-child { width: 7em; }
+
+.player-head { display: flex; gap: 20px; align-items: center; margin-top: 16px; }
+.player-head img { border-radius: 50%; background: var(--card); border: 1px solid var(--line); }
+.player-head h1 { margin: 0 0 6px; }
+.bio { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+.bio dt { color: var(--muted); }
+.bio dd { margin: 0; }
