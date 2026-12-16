@@ -23,6 +23,13 @@ The plan lives in `roadmapa.md` at the repo root (gitignored, local only).
   `uv run uvicorn api.main:app --reload` from `api/` with `.env` loaded. Tests need Postgres:
   they use the database `POSTGRES_TEST_DB` (default `puckradar_test`, created if missing) and
   recreate its `marts` schema from `api/tests/schema.sql`, which must mirror the real marts.
+- `web/`: Next.js (App Router, TypeScript) site in Slovak (`/sk`) and English (`/en`), rendered on
+  the server from the API (`API_URL`, default `http://localhost:8000`). Classic ISR via per-page
+  `revalidate`; `cacheComponents` is deliberately off (bad URLs must 404/308 before streaming).
+  Slovak URL segments are rewrites in `next.config.ts`. API types come from `api/openapi.json`
+  (`npm run gen:api`). This Next version differs from older ones: read
+  `web/node_modules/next/dist/docs/` before using an API. Node 24 is in `~/.local/node/bin`.
+  Checks from `web/`: `npm run lint && npm run typecheck && npm test && npm run build`.
 - `docker-compose.yml`: a local Postgres. The SQL scripts in `db/init/` only run when the volume is
   empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
 - Credentials come from `.env` (copy it from `.env.example`).
