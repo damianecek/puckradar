@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+PuckRadar is a hockey analytics platform (NHL first). It is in a very early stage: most structure and
+conventions are not decided yet, so treat what exists as a starting point, not a pattern to copy.
+The plan lives in `roadmapa.md` at the repo root (gitignored, local only).
+
+## Current state
+
+- `ingest/`: a Python 3.13 package managed with uv. It pulls data from the NHL API.
+  `ingest.games` stores one NHL date's finished games (score, play-by-play, boxscore) as rows in
+  `raw.api_responses`, which is append-only (newest row per endpoint wins downstream).
+  `ingest.backfill START END` does the same for a date range and skips games already stored.
+  Preseason games are never stored. Each game's rows are committed in one transaction.
+- `ingest.players` stores each player's landing page (bio, birth country).
+- `transform/`: dbt project (own uv project). Staging views dedupe raw (newest row per endpoint, NHL
+  game types 2/3 only); marts tables in schema `marts`. Run `uv run dbt build --profiles-dir .`
+  from `transform/` with `.env` loaded. CI only runs `dbt parse`.
+- `docker-compose.yml`: a local Postgres. The SQL scripts in `db/init/` only run when the volume is
+  empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
+- Credentials come from `.env` (copy it from `.env.example`).
+
+## Commands
+
+Run from `ingest/`:
+
+```bash
+uv sync
+uv run ruff check .
+uv run ruff format .
+uv run mypy            # strict
+uv run pytest          # single test: uv run pytest tests/test_x.py::test_name
+```
+
+CI runs the same checks on every PR. pre-commit runs ruff and mypy.
+
+Keep this file updated as the project takes shape.
