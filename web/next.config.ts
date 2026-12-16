@@ -11,6 +11,7 @@ const SEGMENTS = [
 const nextConfig: NextConfig = {
   // Classic ISR (per-page `revalidate`), not Cache Components: a page must be able to answer
   // 404 or 308 before anything is streamed, or search engines get soft 404s.
+  output: "standalone", // for the Docker image
   experimental: { globalNotFound: true },
   async rewrites() {
     return SEGMENTS.map((s) => ({ source: `/sk/${s.sk}/:rest`, destination: `/sk/${s.en}/:rest` }));
