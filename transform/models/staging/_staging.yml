@@ -16,6 +16,13 @@ models:
     columns:
       - name: player_id
         data_tests: [unique, not_null]
+  - name: stg_schedule
+    description: >
+      One row per scheduled NHL game (types 2/3), from the newest schedule response that
+      contains it (a game appears in several weekly responses).
+    columns:
+      - name: game_id
+        data_tests: [unique, not_null]
   - name: stg_plays
     description: One row per play-by-play event.
     data_tests:

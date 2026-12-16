@@ -14,6 +14,24 @@ models:
     columns:
       - name: player_id
         data_tests: [unique, not_null]
+      - name: full_name
+        description: First and last name from the landing page, else the boxscore name (e.g. "S. Bennett").
+        data_tests: [not_null]
+
+  - name: schedule
+    description: One row per scheduled NHL game, from the newest schedule response containing it.
+    columns:
+      - name: game_id
+        data_tests: [unique, not_null]
+      - name: game_date
+        data_tests: [not_null]
+      - name: start_time_utc
+        data_tests: [not_null]
+      - name: game_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [regular, playoff]
 
   - name: games
     description: One row per stored game (regular season and playoffs).
