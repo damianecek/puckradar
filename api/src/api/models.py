@@ -180,6 +180,7 @@ class CountryNightRow(BaseModel):
     team: TeamRef
     opponent: TeamRef
     game_id: int
+    is_home: bool
     team_score: int
     opponent_score: int
     outcome: Literal["REG", "OT", "SO"] | None

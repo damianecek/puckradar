@@ -95,6 +95,10 @@
               }
             ]
           },
+          "is_home": {
+            "title": "Is Home",
+            "type": "boolean"
+          },
           "opponent": {
             "$ref": "#/components/schemas/TeamRef"
           },
@@ -144,6 +148,7 @@
           "team",
           "opponent",
           "game_id",
+          "is_home",
           "team_score",
           "opponent_score",
           "outcome",
