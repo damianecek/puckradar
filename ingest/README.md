@@ -51,3 +51,14 @@ uv run python -m ingest.players
 
 Fetches the landing page (bio, birth country) of every player in a stored boxscore that isn't
 stored yet. Run it again after new games are ingested.
+
+## Migrations
+
+```bash
+uv run python -m ingest.migrate
+```
+
+Applies the files in `src/ingest/migrations/` that the database hasn't run yet, in number order,
+each in one transaction, and records them in `public.schema_migrations`. To change the schema, add
+`NNN_description.sql` with the next number; never edit a file that is already merged. Docker
+Compose runs this as the `migrate` service before `ingest`.

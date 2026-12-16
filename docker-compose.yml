@@ -9,12 +9,23 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+
+  # applies pending schema migrations (ingest/src/ingest/migrations/), then exits
+  migrate:
+    build: ./ingest
+    command: ["python", "-m", "ingest.migrate"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
 
   api:
     build: ./api
@@ -47,8 +58,8 @@ services:
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:
