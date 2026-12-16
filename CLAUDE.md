@@ -30,10 +30,13 @@ The plan lives in `roadmapa.md` at the repo root (gitignored, local only).
   (`npm run gen:api`). This Next version differs from older ones: read
   `web/node_modules/next/dist/docs/` before using an API. Node 24 is in `~/.local/node/bin`.
   Checks from `web/`: `npm run lint && npm run typecheck && npm test && npm run build`.
-- `docker-compose.yml`: Postgres (`db`), `api` (localhost:8000) and `web` (localhost:3000), all
-  built from their folders' Dockerfiles; `ingest` is under the `jobs` profile, run on demand with
-  `docker compose run --rm ingest` (the daily run). The SQL scripts in `db/init/` only run when
-  the Postgres volume is empty, so `docker compose down -v` is needed to re-apply them (this wipes the data).
+- Schema migrations: numbered SQL files in `ingest/src/ingest/migrations/` (`NNN_name.sql`),
+  applied by `python -m ingest.migrate` and recorded in `public.schema_migrations`. Never edit a
+  merged file; add a new one. dbt owns the `marts` schema, not migrations.
+- `docker-compose.yml`: Postgres (`db`), `migrate` (runs the migrations on `up`, then exits),
+  `api` (localhost:8000) and `web` (localhost:3000), all built from their folders' Dockerfiles;
+  `ingest` is under the `jobs` profile, run on demand with `docker compose run --rm ingest`
+  (the daily run; it runs `migrate` first).
 - Credentials come from `.env` (copy it from `.env.example`).
 
 ## Commands
@@ -46,6 +49,7 @@ uv run ruff check .
 uv run ruff format .
 uv run mypy            # strict
 uv run pytest          # single test: uv run pytest tests/test_x.py::test_name
+                       # ingest's migration tests need Postgres (.env loaded), skipped otherwise
 ```
 
 CI runs the same checks on every PR. pre-commit runs ruff and mypy.
