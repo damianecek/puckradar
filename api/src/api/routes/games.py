@@ -2,10 +2,11 @@ from collections import defaultdict
 from datetime import date, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
+from api import lines
 from api.db import Conn, get_conn, today_ny
-from api.models import GameDay, GamesOnDate, GameSummary
+from api.models import GameDay, GameDetail, GamesOnDate, GameSummary, Goal
 from api.summaries import summaries
 
 router = APIRouter()
@@ -61,3 +62,44 @@ def upcoming_games(
         {"start": today, "end": today + timedelta(days=days)},
     )
     return by_day(games)
+
+
+@router.get("/games/{game_id}")
+def game_detail(conn: ConnDep, game_id: int) -> GameDetail:
+    """One game. A game that hasn't been played yet has its summary and empty lists."""
+    found = summaries(conn, "game_id = %(g)s", {"g": game_id})
+    if not found:
+        raise HTTPException(404, "game not found")
+    params = {"g": game_id}
+    shots = [
+        lines.shot(r)
+        for r in lines.query(
+            conn, lines.SHOTS, " where s.game_id = %(g)s order by s.event_id", params
+        )
+    ]
+    goals = sorted(
+        (s for s in shots if s.is_goal),
+        key=lambda s: (s.period, s.time_in_period, s.event_id),
+    )
+    skaters = lines.query(
+        conn,
+        lines.SKATER_LINES,
+        " where s.game_id = %(g)s order by s.team_id, s.points desc, s.goals desc, s.player_id",
+        params,
+    )
+    goalies = lines.query(
+        conn,
+        lines.GOALIE_LINES,
+        " where s.game_id = %(g)s order by s.team_id, s.toi_seconds desc",
+        params,
+    )
+    return GameDetail(
+        summary=found[0],
+        goals=[
+            Goal(scorer=s.shooter, **s.model_dump(include=set(Goal.model_fields) - {"scorer"}))
+            for s in goals
+        ],
+        skaters=[lines.skater_line(r) for r in skaters],
+        goalies=[lines.goalie_line(r) for r in goalies],
+        shots=shots,
+    )

@@ -128,3 +128,85 @@ def scheduled(game_id: int, day: str, **overrides: Any) -> dict[str, Any]:
         "game_state": "FUT",
     }
     return row | overrides
+
+
+def player(player_id: int, first: str, last: str, **overrides: Any) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "player_id": player_id,
+        "first_name": first,
+        "last_name": last,
+        "full_name": f"{first} {last}",
+        "position": "C",
+        "shoots_catches": "L",
+        "birth_date": "2000-01-01",
+        "birth_country": "CAN",
+        "headshot_url": None,
+    }
+    return row | overrides
+
+
+def skater_line(game_id: int, player_id: int, team_id: int, **overrides: Any) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "game_id": game_id,
+        "player_id": player_id,
+        "team_id": team_id,
+        "position": "C",
+        "goals": 0,
+        "assists": 0,
+        "points": 0,
+        "shots": 1,
+        "toi_seconds": 1085,
+        "plus_minus": 0,
+        "hits": 0,
+        "blocked_shots": 0,
+        "pim": 0,
+        "pp_goals": 0,
+        "faceoffs_won": 0,
+        "faceoffs_taken": 0,
+        "faceoff_win_pct": None,
+        "shifts": 20,
+        "giveaways": 0,
+        "takeaways": 0,
+    }
+    return row | overrides
+
+
+def goalie_line(game_id: int, player_id: int, team_id: int, **overrides: Any) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "game_id": game_id,
+        "player_id": player_id,
+        "team_id": team_id,
+        "saves": 27,
+        "shots_against": 30,
+        "goals_against": 3,
+        "save_pct": 0.9,
+        "toi_seconds": 3600,
+        "starter": True,
+        "decision": "W",
+    }
+    return row | overrides
+
+
+def shot(
+    game_id: int, event_id: int, shooter_id: int, team_id: int, **overrides: Any
+) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "game_id": game_id,
+        "event_id": event_id,
+        "period": 1,
+        "period_type": "REG",
+        "time_in_period": "05:00",
+        "shooter_id": shooter_id,
+        "team_id": team_id,
+        "goalie_id": None,
+        "shot_result": "on_net",
+        "is_goal": False,
+        "shot_type": "wrist",
+        "x": 70,
+        "y": 5,
+        "x_norm": 70,
+        "y_norm": 5,
+        "strength": "5v5",
+        "empty_net": False,
+    }
+    return row | overrides
