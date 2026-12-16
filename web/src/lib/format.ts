@@ -37,3 +37,8 @@ export function shortDate(date: string, lang: Lang): string {
     ),
   );
 }
+
+/** Today's date on the NHL's calendar (New York), YYYY-MM-DD. */
+export function todayNy(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
+}
