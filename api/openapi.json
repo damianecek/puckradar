@@ -1,0 +1,1632 @@
+{
+  "components": {
+    "schemas": {
+      "CountryDetail": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "goalies": {
+            "items": {
+              "$ref": "#/components/schemas/GoalieSeasonRow"
+            },
+            "title": "Goalies",
+            "type": "array"
+          },
+          "last_game_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Game Date"
+          },
+          "last_night": {
+            "items": {
+              "$ref": "#/components/schemas/CountryNightRow"
+            },
+            "title": "Last Night",
+            "type": "array"
+          },
+          "playoff_goalies": {
+            "items": {
+              "$ref": "#/components/schemas/GoalieSeasonRow"
+            },
+            "title": "Playoff Goalies",
+            "type": "array"
+          },
+          "playoff_skaters": {
+            "items": {
+              "$ref": "#/components/schemas/SkaterSeasonRow"
+            },
+            "title": "Playoff Skaters",
+            "type": "array"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season"
+          },
+          "skaters": {
+            "items": {
+              "$ref": "#/components/schemas/SkaterSeasonRow"
+            },
+            "title": "Skaters",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code",
+          "season",
+          "last_game_date",
+          "last_night",
+          "skaters",
+          "goalies",
+          "playoff_skaters",
+          "playoff_goalies"
+        ],
+        "title": "CountryDetail",
+        "type": "object"
+      },
+      "CountryNightRow": {
+        "properties": {
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "goalie": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GoalieLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opponent": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "opponent_score": {
+            "title": "Opponent Score",
+            "type": "integer"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "REG",
+                  "OT",
+                  "SO"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "skater": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SkaterLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "team": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "team_score": {
+            "title": "Team Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player",
+          "team",
+          "opponent",
+          "game_id",
+          "team_score",
+          "opponent_score",
+          "outcome",
+          "skater",
+          "goalie"
+        ],
+        "title": "CountryNightRow",
+        "type": "object"
+      },
+      "GameDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/GameSummary"
+            },
+            "title": "Games",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "games"
+        ],
+        "title": "GameDay",
+        "type": "object"
+      },
+      "GameDetail": {
+        "properties": {
+          "goalies": {
+            "items": {
+              "$ref": "#/components/schemas/GoalieLine"
+            },
+            "title": "Goalies",
+            "type": "array"
+          },
+          "goals": {
+            "items": {
+              "$ref": "#/components/schemas/Goal"
+            },
+            "title": "Goals",
+            "type": "array"
+          },
+          "shots": {
+            "items": {
+              "$ref": "#/components/schemas/Shot"
+            },
+            "title": "Shots",
+            "type": "array"
+          },
+          "skaters": {
+            "items": {
+              "$ref": "#/components/schemas/SkaterLine"
+            },
+            "title": "Skaters",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/GameSummary"
+          }
+        },
+        "required": [
+          "summary",
+          "goals",
+          "skaters",
+          "goalies",
+          "shots"
+        ],
+        "title": "GameDetail",
+        "type": "object"
+      },
+      "GameSummary": {
+        "properties": {
+          "away": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "away_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Away Score"
+          },
+          "game_date": {
+            "format": "date",
+            "title": "Game Date",
+            "type": "string"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "game_type": {
+            "enum": [
+              "regular",
+              "playoff"
+            ],
+            "title": "Game Type",
+            "type": "string"
+          },
+          "home": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "home_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Home Score"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "REG",
+                  "OT",
+                  "SO"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "start_time_utc": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time Utc"
+          },
+          "state": {
+            "enum": [
+              "scheduled",
+              "final"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "venue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Venue"
+          }
+        },
+        "required": [
+          "game_id",
+          "game_date",
+          "start_time_utc",
+          "game_type",
+          "state",
+          "home",
+          "away",
+          "home_score",
+          "away_score",
+          "outcome",
+          "venue"
+        ],
+        "title": "GameSummary",
+        "type": "object"
+      },
+      "GamesOnDate": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/GameSummary"
+            },
+            "title": "Games",
+            "type": "array"
+          },
+          "next_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Date"
+          },
+          "prev_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prev Date"
+          }
+        },
+        "required": [
+          "date",
+          "prev_date",
+          "next_date",
+          "games"
+        ],
+        "title": "GamesOnDate",
+        "type": "object"
+      },
+      "Goal": {
+        "properties": {
+          "empty_net": {
+            "title": "Empty Net",
+            "type": "boolean"
+          },
+          "period": {
+            "title": "Period",
+            "type": "integer"
+          },
+          "period_type": {
+            "title": "Period Type",
+            "type": "string"
+          },
+          "scorer": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "strength": {
+            "title": "Strength",
+            "type": "string"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "integer"
+          },
+          "time_in_period": {
+            "title": "Time In Period",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period",
+          "period_type",
+          "time_in_period",
+          "team_id",
+          "scorer",
+          "strength",
+          "empty_net"
+        ],
+        "title": "Goal",
+        "type": "object"
+      },
+      "GoalieLine": {
+        "properties": {
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "goals_against": {
+            "title": "Goals Against",
+            "type": "integer"
+          },
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "save_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save Pct"
+          },
+          "saves": {
+            "title": "Saves",
+            "type": "integer"
+          },
+          "shots_against": {
+            "title": "Shots Against",
+            "type": "integer"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "integer"
+          },
+          "toi_seconds": {
+            "title": "Toi Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player",
+          "team_id",
+          "shots_against",
+          "saves",
+          "goals_against",
+          "toi_seconds",
+          "save_pct",
+          "decision"
+        ],
+        "title": "GoalieLine",
+        "type": "object"
+      },
+      "GoalieLogRow": {
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/LogGame"
+          },
+          "line": {
+            "$ref": "#/components/schemas/GoalieLine"
+          }
+        },
+        "required": [
+          "game",
+          "line"
+        ],
+        "title": "GoalieLogRow",
+        "type": "object"
+      },
+      "GoalieSeasonRow": {
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "team": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/GoalieTotals"
+          }
+        },
+        "required": [
+          "player",
+          "team",
+          "totals"
+        ],
+        "title": "GoalieSeasonRow",
+        "type": "object"
+      },
+      "GoalieTotals": {
+        "properties": {
+          "gaa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gaa"
+          },
+          "game_type": {
+            "enum": [
+              "regular",
+              "playoff"
+            ],
+            "title": "Game Type",
+            "type": "string"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "losses": {
+            "title": "Losses",
+            "type": "integer"
+          },
+          "ot_losses": {
+            "title": "Ot Losses",
+            "type": "integer"
+          },
+          "save_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save Pct"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game_type",
+          "games",
+          "wins",
+          "losses",
+          "ot_losses",
+          "save_pct",
+          "gaa"
+        ],
+        "title": "GoalieTotals",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "LogGame": {
+        "properties": {
+          "game_date": {
+            "format": "date",
+            "title": "Game Date",
+            "type": "string"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "game_type": {
+            "enum": [
+              "regular",
+              "playoff"
+            ],
+            "title": "Game Type",
+            "type": "string"
+          },
+          "is_home": {
+            "title": "Is Home",
+            "type": "boolean"
+          },
+          "opponent": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "opponent_score": {
+            "title": "Opponent Score",
+            "type": "integer"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "REG",
+                  "OT",
+                  "SO"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "team_score": {
+            "title": "Team Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game_id",
+          "game_date",
+          "game_type",
+          "is_home",
+          "opponent",
+          "team_score",
+          "opponent_score",
+          "outcome"
+        ],
+        "title": "LogGame",
+        "type": "object"
+      },
+      "PlayerBio": {
+        "properties": {
+          "birth_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Birth Country"
+          },
+          "birth_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Birth Date"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "headshot_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshot Url"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "shoots_catches": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shoots Catches"
+          }
+        },
+        "required": [
+          "player_id",
+          "name",
+          "first_name",
+          "last_name",
+          "position",
+          "shoots_catches",
+          "birth_date",
+          "birth_country",
+          "headshot_url"
+        ],
+        "title": "PlayerBio",
+        "type": "object"
+      },
+      "PlayerDetail": {
+        "properties": {
+          "goalie_log": {
+            "items": {
+              "$ref": "#/components/schemas/GoalieLogRow"
+            },
+            "title": "Goalie Log",
+            "type": "array"
+          },
+          "goalie_totals": {
+            "items": {
+              "$ref": "#/components/schemas/GoalieTotals"
+            },
+            "title": "Goalie Totals",
+            "type": "array"
+          },
+          "player": {
+            "$ref": "#/components/schemas/PlayerBio"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season"
+          },
+          "skater_log": {
+            "items": {
+              "$ref": "#/components/schemas/SkaterLogRow"
+            },
+            "title": "Skater Log",
+            "type": "array"
+          },
+          "skater_totals": {
+            "items": {
+              "$ref": "#/components/schemas/SkaterTotals"
+            },
+            "title": "Skater Totals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "player",
+          "season",
+          "skater_totals",
+          "goalie_totals",
+          "skater_log",
+          "goalie_log"
+        ],
+        "title": "PlayerDetail",
+        "type": "object"
+      },
+      "PlayerRef": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          }
+        },
+        "required": [
+          "player_id",
+          "name",
+          "position"
+        ],
+        "title": "PlayerRef",
+        "type": "object"
+      },
+      "Shot": {
+        "properties": {
+          "empty_net": {
+            "title": "Empty Net",
+            "type": "boolean"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "is_goal": {
+            "title": "Is Goal",
+            "type": "boolean"
+          },
+          "period": {
+            "title": "Period",
+            "type": "integer"
+          },
+          "period_type": {
+            "title": "Period Type",
+            "type": "string"
+          },
+          "shooter": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "shot_result": {
+            "title": "Shot Result",
+            "type": "string"
+          },
+          "shot_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shot Type"
+          },
+          "strength": {
+            "title": "Strength",
+            "type": "string"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "integer"
+          },
+          "time_in_period": {
+            "title": "Time In Period",
+            "type": "string"
+          },
+          "x_norm": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Norm"
+          },
+          "y_norm": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y Norm"
+          }
+        },
+        "required": [
+          "game_id",
+          "event_id",
+          "period",
+          "period_type",
+          "time_in_period",
+          "team_id",
+          "shooter",
+          "shot_type",
+          "shot_result",
+          "is_goal",
+          "x_norm",
+          "y_norm",
+          "strength",
+          "empty_net"
+        ],
+        "title": "Shot",
+        "type": "object"
+      },
+      "SitemapEntries": {
+        "properties": {
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/SitemapGame"
+            },
+            "title": "Games",
+            "type": "array"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/SitemapPlayer"
+            },
+            "title": "Players",
+            "type": "array"
+          }
+        },
+        "required": [
+          "games",
+          "players"
+        ],
+        "title": "SitemapEntries",
+        "type": "object"
+      },
+      "SitemapGame": {
+        "properties": {
+          "away_abbrev": {
+            "title": "Away Abbrev",
+            "type": "string"
+          },
+          "game_date": {
+            "format": "date",
+            "title": "Game Date",
+            "type": "string"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "home_abbrev": {
+            "title": "Home Abbrev",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "game_date",
+          "home_abbrev",
+          "away_abbrev"
+        ],
+        "title": "SitemapGame",
+        "type": "object"
+      },
+      "SitemapPlayer": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player_id",
+          "name"
+        ],
+        "title": "SitemapPlayer",
+        "type": "object"
+      },
+      "SkaterLine": {
+        "properties": {
+          "assists": {
+            "title": "Assists",
+            "type": "integer"
+          },
+          "blocked_shots": {
+            "title": "Blocked Shots",
+            "type": "integer"
+          },
+          "goals": {
+            "title": "Goals",
+            "type": "integer"
+          },
+          "hits": {
+            "title": "Hits",
+            "type": "integer"
+          },
+          "pim": {
+            "title": "Pim",
+            "type": "integer"
+          },
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "plus_minus": {
+            "title": "Plus Minus",
+            "type": "integer"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "shots": {
+            "title": "Shots",
+            "type": "integer"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "integer"
+          },
+          "toi_seconds": {
+            "title": "Toi Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player",
+          "team_id",
+          "goals",
+          "assists",
+          "points",
+          "shots",
+          "toi_seconds",
+          "plus_minus",
+          "hits",
+          "blocked_shots",
+          "pim"
+        ],
+        "title": "SkaterLine",
+        "type": "object"
+      },
+      "SkaterLogRow": {
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/LogGame"
+          },
+          "line": {
+            "$ref": "#/components/schemas/SkaterLine"
+          }
+        },
+        "required": [
+          "game",
+          "line"
+        ],
+        "title": "SkaterLogRow",
+        "type": "object"
+      },
+      "SkaterSeasonRow": {
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef"
+          },
+          "team": {
+            "$ref": "#/components/schemas/TeamRef"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/SkaterTotals"
+          }
+        },
+        "required": [
+          "player",
+          "team",
+          "totals"
+        ],
+        "title": "SkaterSeasonRow",
+        "type": "object"
+      },
+      "SkaterTotals": {
+        "properties": {
+          "assists": {
+            "title": "Assists",
+            "type": "integer"
+          },
+          "avg_toi_seconds": {
+            "title": "Avg Toi Seconds",
+            "type": "integer"
+          },
+          "game_type": {
+            "enum": [
+              "regular",
+              "playoff"
+            ],
+            "title": "Game Type",
+            "type": "string"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "goals": {
+            "title": "Goals",
+            "type": "integer"
+          },
+          "plus_minus": {
+            "title": "Plus Minus",
+            "type": "integer"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "shots": {
+            "title": "Shots",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game_type",
+          "games",
+          "goals",
+          "assists",
+          "points",
+          "shots",
+          "plus_minus",
+          "avg_toi_seconds"
+        ],
+        "title": "SkaterTotals",
+        "type": "object"
+      },
+      "TeamRef": {
+        "properties": {
+          "abbrev": {
+            "title": "Abbrev",
+            "type": "string"
+          },
+          "logo_url": {
+            "readOnly": true,
+            "title": "Logo Url",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "team_id",
+          "abbrev",
+          "name",
+          "logo_url"
+        ],
+        "title": "TeamRef",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "PuckRadar API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/countries/{code}": {
+      "get": {
+        "description": "Players born in `code`: their lines on the league's last game day, and season tables.",
+        "operationId": "country_countries__code__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Country"
+      }
+    },
+    "/games": {
+      "get": {
+        "description": "That NHL date's finished games, with the nearest dates that have finished games.",
+        "operationId": "games_on_date_games_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamesOnDate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Games On Date"
+      }
+    },
+    "/games/recent": {
+      "get": {
+        "description": "Finished games of the last `dates` game dates, newest date first.",
+        "operationId": "recent_games_games_recent_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dates",
+            "required": false,
+            "schema": {
+              "default": 7,
+              "maximum": 31,
+              "minimum": 1,
+              "title": "Dates",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GameDay"
+                  },
+                  "title": "Response Recent Games Games Recent Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recent Games"
+      }
+    },
+    "/games/upcoming": {
+      "get": {
+        "description": "Scheduled games from today (New York) for `days` days; already-final ones with scores.",
+        "operationId": "upcoming_games_games_upcoming_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 7,
+              "maximum": 31,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GameDay"
+                  },
+                  "title": "Response Upcoming Games Games Upcoming Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upcoming Games"
+      }
+    },
+    "/games/{game_id}": {
+      "get": {
+        "description": "One game. A game that hasn't been played yet has its summary and empty lists.",
+        "operationId": "game_detail_games__game_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Game Detail"
+      }
+    },
+    "/players/{player_id}": {
+      "get": {
+        "description": "Bio, season totals (regular, then playoffs if any) and game log, newest first.",
+        "operationId": "player_detail_players__player_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Player Detail"
+      }
+    },
+    "/players/{player_id}/shots": {
+      "get": {
+        "operationId": "player_shots_players__player_id__shots_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "schema": {
+              "title": "Player Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "season",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Shot"
+                  },
+                  "title": "Response Player Shots Players  Player Id  Shots Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Player Shots"
+      }
+    },
+    "/sitemap-entries": {
+      "get": {
+        "description": "Everything the web sitemap links to: every finished game and every player.",
+        "operationId": "sitemap_entries_sitemap_entries_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SitemapEntries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sitemap Entries"
+      }
+    },
+    "/teams": {
+      "get": {
+        "operationId": "teams_teams_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamRef"
+                  },
+                  "title": "Response Teams Teams Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Teams"
+      }
+    }
+  }
+}

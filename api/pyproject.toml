@@ -1,0 +1,45 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "Read-only HTTP API over the puckradar marts"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.1",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle (style errors/warnings)
+    "F",       # pyflakes (unused imports, undefined names)
+    "I",       # isort (import order)
+    "UP",      # pyupgrade (use modern syntax for py3.13)
+    "B",       # bugbear (common bug patterns)
+    "SIM",     # simplify (needlessly complex code)
+]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
