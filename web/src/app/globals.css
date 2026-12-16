@@ -69,3 +69,13 @@ th { color: var(--muted); font-weight: 600; }
 .legend { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #2b3440; vertical-align: middle; }
 .dot.goal { background: var(--goal); border-color: var(--goal); }
+
+.game-meta { color: var(--muted); margin-top: -6px; }
+.final-score { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 8px 0 0; }
+.final-score small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.box-score { margin-bottom: 20px; }
+.box-score table + table, .box-score .table-wrap + .table-wrap { margin-top: 8px; }
+td small { color: var(--muted); }
+td.left, th.left { text-align: left; }
+table.goals td:first-child { width: 7em; }
