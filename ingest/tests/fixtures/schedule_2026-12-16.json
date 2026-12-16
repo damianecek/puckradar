@@ -1,0 +1,152 @@
+{
+ "nextStartDate": "2026-12-23",
+ "previousStartDate": "2026-12-09",
+ "gameWeek": [
+  {
+   "date": "2026-12-16",
+   "dayAbbrev": "WED",
+   "numberOfGames": 4,
+   "datePromo": [],
+   "games": [
+    {
+     "id": 2026020547,
+     "season": 20262027,
+     "gameType": 2,
+     "venue": {
+      "default": "Xfinity Mobile Arena"
+     },
+     "startTimeUTC": "2026-12-17T00:30:00Z",
+     "gameState": "FUT",
+     "gameScheduleState": "OK",
+     "awayTeam": {
+      "id": 3,
+      "abbrev": "NYR",
+      "commonName": {
+       "default": "Rangers"
+      },
+      "placeName": {
+       "default": "New York"
+      }
+     },
+     "homeTeam": {
+      "id": 4,
+      "abbrev": "PHI",
+      "commonName": {
+       "default": "Flyers"
+      },
+      "placeName": {
+       "default": "Philadelphia",
+       "fr": "Philadelphie"
+      }
+     }
+    },
+    {
+     "id": 2026020548,
+     "season": 20262027,
+     "gameType": 2,
+     "venue": {
+      "default": "Ball Arena"
+     },
+     "startTimeUTC": "2026-12-17T02:00:00Z",
+     "gameState": "FUT",
+     "gameScheduleState": "OK",
+     "awayTeam": {
+      "id": 2,
+      "abbrev": "NYI",
+      "commonName": {
+       "default": "Islanders"
+      },
+      "placeName": {
+       "default": "New York"
+      }
+     },
+     "homeTeam": {
+      "id": 21,
+      "abbrev": "COL",
+      "commonName": {
+       "default": "Avalanche"
+      },
+      "placeName": {
+       "default": "Colorado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "dayAbbrev": "THU",
+   "numberOfGames": 8,
+   "datePromo": [],
+   "games": [
+    {
+     "id": 2026020551,
+     "season": 20262027,
+     "gameType": 2,
+     "venue": {
+      "default": "TD Garden"
+     },
+     "startTimeUTC": "2026-12-18T00:00:00Z",
+     "gameState": "FUT",
+     "gameScheduleState": "OK",
+     "awayTeam": {
+      "id": 19,
+      "abbrev": "STL",
+      "commonName": {
+       "default": "Blues"
+      },
+      "placeName": {
+       "default": "St. Louis"
+      }
+     },
+     "homeTeam": {
+      "id": 6,
+      "abbrev": "BOS",
+      "commonName": {
+       "default": "Bruins"
+      },
+      "placeName": {
+       "default": "Boston"
+      }
+     }
+    },
+    {
+     "id": 2026020552,
+     "season": 20262027,
+     "gameType": 2,
+     "venue": {
+      "default": "Benchmark International Arena"
+     },
+     "startTimeUTC": "2026-12-18T00:00:00Z",
+     "gameState": "FUT",
+     "gameScheduleState": "OK",
+     "awayTeam": {
+      "id": 20,
+      "abbrev": "CGY",
+      "commonName": {
+       "default": "Flames"
+      },
+      "placeName": {
+       "default": "Calgary"
+      }
+     },
+     "homeTeam": {
+      "id": 14,
+      "abbrev": "TBL",
+      "commonName": {
+       "default": "Lightning"
+      },
+      "placeName": {
+       "default": "Tampa Bay"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "preSeasonStartDate": "2026-09-19",
+ "regularSeasonStartDate": "2026-09-29",
+ "regularSeasonEndDate": "2027-04-10",
+ "playoffEndDate": "2027-06-10",
+ "numberOfGames": 54
+}

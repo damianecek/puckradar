@@ -11,6 +11,17 @@ Stores the day's score response plus play-by-play and boxscore of each finished 
 day is safe: it appends new rows, and the newest row per endpoint wins downstream. Exits 1 if any
 game failed.
 
+## Daily run
+
+```bash
+uv run python -m ingest.daily
+```
+
+The routine run, in order: yesterday's finished games, the schedule from today (about a week
+of upcoming games, `/v1/schedule/{date}`), then the landing page of any player not stored yet.
+A failing step doesn't skip the next ones; exits 1 if any step failed. The schedule alone:
+`uv run python -m ingest.schedule [YYYY-MM-DD]`.
+
 ## Backfill
 
 ```bash
