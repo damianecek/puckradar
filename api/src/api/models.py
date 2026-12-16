@@ -107,3 +107,69 @@ class GameDetail(BaseModel):
     skaters: list[SkaterLine]
     goalies: list[GoalieLine]
     shots: list[Shot]
+
+
+GameType = Literal["regular", "playoff"]
+
+
+class PlayerBio(BaseModel):
+    player_id: int
+    name: str
+    first_name: str | None
+    last_name: str | None
+    position: str | None
+    shoots_catches: str | None
+    birth_date: dt.date | None
+    birth_country: str | None
+    headshot_url: str | None
+
+
+class SkaterTotals(BaseModel):
+    game_type: GameType
+    games: int
+    goals: int
+    assists: int
+    points: int
+    shots: int
+    plus_minus: int
+    avg_toi_seconds: int
+
+
+class GoalieTotals(BaseModel):
+    game_type: GameType
+    games: int
+    wins: int
+    losses: int
+    ot_losses: int
+    save_pct: float | None
+    gaa: float | None
+
+
+class LogGame(BaseModel):
+    game_id: int
+    game_date: dt.date
+    game_type: GameType
+    is_home: bool
+    opponent: TeamRef
+    team_score: int
+    opponent_score: int
+    outcome: Literal["REG", "OT", "SO"] | None
+
+
+class SkaterLogRow(BaseModel):
+    game: LogGame
+    line: SkaterLine
+
+
+class GoalieLogRow(BaseModel):
+    game: LogGame
+    line: GoalieLine
+
+
+class PlayerDetail(BaseModel):
+    player: PlayerBio
+    season: int | None
+    skater_totals: list[SkaterTotals]
+    goalie_totals: list[GoalieTotals]
+    skater_log: list[SkaterLogRow]
+    goalie_log: list[GoalieLogRow]
