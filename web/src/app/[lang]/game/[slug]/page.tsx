@@ -7,9 +7,16 @@ import ShotMap from "@/components/ShotMap";
 import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
 import { longDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 import { gameUrl, type Lang, parseIdSlug } from "@/lib/urls";
 
 export const revalidate = 3600;
+
+// Render each path on its first request, then cache it (ISR). Nothing is fetched at build time,
+// so `next build` needs no API.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function loadGame(lang: Lang, slug: string) {
   const id = parseIdSlug(slug);
@@ -18,6 +25,20 @@ export async function loadGame(lang: Lang, slug: string) {
   if (!game) notFound();
   const canonical = gameUrl(lang, gameLink(game.summary));
   return { game, canonical, isCanonical: canonical.endsWith(`/${slug}`) };
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/game/[slug]">) {
+  const { lang: l, slug } = await params;
+  const lang = l as Lang;
+  const { game } = await loadGame(lang, slug);
+  const s = game.summary;
+  const t = dict(lang);
+  const date = longDate(s.game_date, lang);
+  return pageMetadata(lang, {
+    title: t.titles.game(s.away.name, s.home.name, date),
+    description: t.titles.gameDescription(s.away.name, s.home.name, date),
+    path: { sk: gameUrl("sk", gameLink(s)), en: gameUrl("en", gameLink(s)) },
+  });
 }
 
 export default async function GamePage({ params }: PageProps<"/[lang]/game/[slug]">) {

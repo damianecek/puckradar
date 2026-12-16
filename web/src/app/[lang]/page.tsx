@@ -4,9 +4,26 @@ import GameList from "@/components/GameList";
 import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
 import { longDate, shortDate, todayNy } from "@/lib/format";
-import { dateUrl, isLang, type Lang } from "@/lib/urls";
+import { pageMetadata } from "@/lib/seo";
+import { dateUrl, homeUrl, isLang, type Lang } from "@/lib/urls";
 
 export const revalidate = 300;
+
+// Render each path on its first request, then cache it (ISR). Nothing is fetched at build time,
+// so `next build` needs no API.
+export function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">) {
+  const lang = (await params).lang as Lang;
+  const t = dict(lang);
+  return pageMetadata(lang, {
+    title: t.titles.home,
+    description: t.titles.homeDescription,
+    path: { sk: homeUrl("sk"), en: homeUrl("en") },
+  });
+}
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang;

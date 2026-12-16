@@ -7,9 +7,16 @@ import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
 import { countryByCode } from "@/lib/countries";
 import { longDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 import { countryUrl, type Lang, parseIdSlug, playerUrl } from "@/lib/urls";
 
 export const revalidate = 3600;
+
+// Render each path on its first request, then cache it (ISR). Nothing is fetched at build time,
+// so `next build` needs no API.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function loadPlayer(lang: Lang, slug: string) {
   const id = parseIdSlug(slug);
@@ -18,6 +25,19 @@ export async function loadPlayer(lang: Lang, slug: string) {
   if (!detail) notFound();
   const canonical = playerUrl(lang, detail.player);
   return { detail, canonical, isCanonical: canonical.endsWith(`/${slug}`) };
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/player/[slug]">) {
+  const { lang: l, slug } = await params;
+  const lang = l as Lang;
+  const { detail } = await loadPlayer(lang, slug);
+  const t = dict(lang);
+  const p = detail.player;
+  return pageMetadata(lang, {
+    title: t.titles.player(p.name),
+    description: t.titles.playerDescription(p.name),
+    path: { sk: playerUrl("sk", p), en: playerUrl("en", p) },
+  });
 }
 
 const seasonLabel = (season: number) => `${String(season).slice(0, 4)}/${String(season).slice(6)}`;

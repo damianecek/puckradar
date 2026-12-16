@@ -5,9 +5,28 @@ import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
 import { countryBySlug } from "@/lib/countries";
 import { longDate } from "@/lib/format";
-import type { Lang } from "@/lib/urls";
+import { pageMetadata } from "@/lib/seo";
+import { countryUrl, type Lang } from "@/lib/urls";
 
 export const revalidate = 900;
+
+// Render each path on its first request, then cache it (ISR). Nothing is fetched at build time,
+// so `next build` needs no API.
+export function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/[country]">) {
+  const { lang: l, country: slug } = await params;
+  const lang = l as Lang;
+  const country = countryBySlug(lang, slug);
+  if (!country) notFound();
+  return pageMetadata(lang, {
+    title: dict(lang).titles.country(country.heading[lang]),
+    description: country.intro[lang],
+    path: { sk: countryUrl("sk", country), en: countryUrl("en", country) },
+  });
+}
 
 export default async function CountryPage({ params }: PageProps<"/[lang]/[country]">) {
   const { lang: l, country: slug } = await params;

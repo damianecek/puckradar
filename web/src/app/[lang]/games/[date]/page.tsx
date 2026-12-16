@@ -4,9 +4,30 @@ import GameList from "@/components/GameList";
 import { dict } from "@/i18n";
 import { apiGet } from "@/lib/api";
 import { longDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 import { dateUrl, type Lang, parseDate } from "@/lib/urls";
 
 export const revalidate = 300;
+
+// Render each path on its first request, then cache it (ISR). Nothing is fetched at build time,
+// so `next build` needs no API.
+export function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/games/[date]">) {
+  const { lang: l, date: raw } = await params;
+  const lang = l as Lang;
+  const date = parseDate(raw);
+  if (!date) notFound();
+  const t = dict(lang);
+  const day = longDate(date, lang);
+  return pageMetadata(lang, {
+    title: t.titles.date(day),
+    description: t.titles.dateDescription(day),
+    path: { sk: dateUrl("sk", date), en: dateUrl("en", date) },
+  });
+}
 
 export default async function GamesOnDate({ params }: PageProps<"/[lang]/games/[date]">) {
   const { lang: l, date: raw } = await params;
